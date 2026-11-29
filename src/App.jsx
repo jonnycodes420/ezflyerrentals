@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BOOKING_URL, PHONE, PHONE_HREF, EMAIL, VEHICLES, FLEET } from './config';
+import { BOOKING_URL, BOOKING_EMAIL, PHONE, PHONE_HREF, EMAIL, VEHICLES, FLEET } from './config';
 
 const lowest = Math.min(...VEHICLES.map((v) => v.rate));
 
@@ -26,35 +26,71 @@ function Icon({ name }) {
   );
 }
 
-function ReserveCard() {
-  const [vehicle, setVehicle] = useState(VEHICLES[0].id);
+function fmt(dt) {
+  if (!dt) return '';
+  const d = new Date(dt);
+  if (Number.isNaN(d.getTime())) return dt;
+  return d.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+}
+
+function ReserveCard({ vehicle, setVehicle }) {
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
   const submit = (e) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const params = new URLSearchParams();
-    for (const [k, v] of f.entries()) if (v) params.set(k, v);
-    const sep = BOOKING_URL.includes('?') ? '&' : '?';
-    window.location.href = BOOKING_URL.startsWith('#') ? BOOKING_URL : `${BOOKING_URL}${sep}${params}`;
+    const f = Object.fromEntries(new FormData(e.currentTarget).entries());
+    if (f.pick_up && f.return && new Date(f.return) <= new Date(f.pick_up)) {
+      setError('Return needs to be after pickup.');
+      return;
+    }
+    setError('');
+    const v = VEHICLES.find((x) => x.id === f.vehicle);
+    const lines = [
+      'New booking request from ezflyer.us',
+      '',
+      `Name: ${f.name}`,
+      `Email: ${f.email}`,
+      `Phone: ${f.phone}`,
+      '',
+      `Vehicle: ${v.name} ($${v.rate}/day)`,
+      `Pickup: ${fmt(f.pick_up)}`,
+      `Return: ${fmt(f.return)}`,
+      f.tail_number && `Tail number: ${f.tail_number}`,
+      f.arriving_from && `Arriving from: ${f.arriving_from}`,
+    ].filter((l) => typeof l === 'string');
+    const subject = `Booking request: ${v.name}, ${fmt(f.pick_up).split(',').slice(0, 2).join(',')}`;
+    window.location.href = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+    setSent(true);
   };
   return (
-    <form className="reserve" onSubmit={submit} aria-labelledby="reserve-title">
+    <form id="reserve" className="reserve" onSubmit={submit} aria-labelledby="reserve-title">
       <h2 id="reserve-title">Reserve your vehicle</h2>
-      <p className="reserve-sub">Staged at Flightline First before you arrive.</p>
+      <p className="reserve-sub">Send a request and we&rsquo;ll confirm by phone or email.</p>
       <div className="row2">
-        <label>Pickup<input type="datetime-local" name="pick_up" /></label>
-        <label>Return<input type="datetime-local" name="return" /></label>
+        <label>Pickup<input type="datetime-local" name="pick_up" required /></label>
+        <label>Return<input type="datetime-local" name="return" required /></label>
       </div>
       <label>Vehicle
         <select name="vehicle" value={vehicle} onChange={(e) => setVehicle(e.target.value)}>
           {VEHICLES.map((v) => <option key={v.id} value={v.id}>{v.name} &middot; ${v.rate}/day</option>)}
         </select>
       </label>
+      <label>Full name<input name="name" autoComplete="name" required /></label>
+      <div className="row2">
+        <label>Email<input type="email" name="email" autoComplete="email" required /></label>
+        <label>Phone<input type="tel" name="phone" autoComplete="tel" required /></label>
+      </div>
       <div className="row2">
         <label>Tail number<input name="tail_number" placeholder="N123EZ (optional)" autoComplete="off" /></label>
         <label>Arriving from<input name="arriving_from" placeholder="KATL (optional)" autoComplete="off" /></label>
       </div>
-      <button className="btn btn-gold btn-block" type="submit">Check availability</button>
-      <p className="reserve-foot">From <strong>${lowest}/day</strong>, fees included &middot; 100 miles/day included</p>
+      {error && <p className="reserve-error" role="alert">{error}</p>}
+      <button className="btn btn-gold btn-block" type="submit">Request booking</button>
+      {sent ? (
+        <p className="reserve-sent" role="status">Your email app should open with the request ready. Hit send and we&rsquo;ll confirm shortly. Nothing opened? Call <a href={PHONE_HREF}>{PHONE}</a> or email <a href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a>.</p>
+      ) : (
+        <p className="reserve-foot">From <strong>${lowest}/day</strong>, fees included &middot; 100 miles/day included</p>
+      )}
     </form>
   );
 }
@@ -74,6 +110,7 @@ const faqs = [
 ];
 
 export default function App() {
+  const [vehicle, setVehicle] = useState(VEHICLES[0].id);
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
@@ -113,7 +150,7 @@ export default function App() {
                 <div><dt>Paperless</dt><dd>Verify and e-sign before you take off.</dd></div>
               </dl>
             </div>
-            <ReserveCard />
+            <ReserveCard vehicle={vehicle} setVehicle={setVehicle} />
           </div>
         </section>
 
@@ -162,7 +199,7 @@ export default function App() {
                       <ul className="specs">{v.specs.map((s) => <li key={s}>{s}</li>)}</ul>
                       <div className="vprice">
                         <span><strong>${v.rate}</strong> / day</span>
-                        <a href={BOOKING_URL}>Reserve</a>
+                        <a href={BOOKING_URL} onClick={() => setVehicle(v.id)}>Reserve</a>
                       </div>
                     </div>
                   </article>

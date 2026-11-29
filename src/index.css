@@ -210,3 +210,8 @@ section h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); font-weight: 600; line-hei
 .foot-bottom a:hover { color: var(--gold-light); }
 .legal + .foot { padding-top: 0; }
 .legal + .foot .foot-bottom { border-top: none; padding-top: 24px; }
+
+.reserve { scroll-margin-top: 88px; }
+.reserve-error { color: #f3a6a6; font-size: .8rem; margin: -4px 0 12px; }
+.reserve-sent { font-size: .8rem; color: #cfd6e4; margin-top: 14px; line-height: 1.55; text-align: center; }
+.reserve-sent a { color: var(--gold-light); }

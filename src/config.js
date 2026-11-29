@@ -1,8 +1,10 @@
 // Edit these when you have the real details.
 
-// PLACEHOLDER: paste the public booking page URL from HQ Rentals here
-// (HQ: Settings > Integrations / Website). Every Reserve button uses it.
-export const BOOKING_URL = '#booking-link-coming-soon';
+// Until the HQ Rentals booking page is ready, every Reserve button scrolls to
+// the request form, which emails the request to BOOKING_EMAIL.
+// When the HQ link arrives, set BOOKING_URL to it and the form can be swapped back.
+export const BOOKING_URL = '/#reserve';
+export const BOOKING_EMAIL = 'info@ezflyer.us';
 
 export const PHONE = '478-973-0182';
 export const PHONE_HREF = 'tel:+14789730182';
