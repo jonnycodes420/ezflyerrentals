@@ -278,7 +278,7 @@ export default function App() {
           </div>
           <div>
             <h4>Explore</h4>
-            <p><a href="#fleet">Fleet</a><br /><a href="#how">How it works</a><br /><a href="#rates">Rates</a><br /><a href="#faq">FAQ</a></p>
+            <p><a href="#fleet">Fleet</a><br /><a href="#how">How it works</a><br /><a href="#rates">Rates</a><br /><a href="#faq">FAQ</a><br /><a href="/privacy/">Privacy Policy</a><br /><a href="/sms-terms/">SMS Terms</a></p>
           </div>
         </div>
         <div className="wrap foot-bottom">
