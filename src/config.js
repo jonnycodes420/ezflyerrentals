@@ -10,6 +10,13 @@ export const EMAIL = 'info@ezflyer.us';
 
 // Daily rates, airport fees included, taxes extra.
 export const VEHICLES = [
-  { id: 'explorer', name: 'Ford Explorer', kind: 'Midsize premium SUV', rate: 229, available: 2, specs: ['Up to 7 seats', 'Large cargo', 'Automatic'] },
-  { id: 'bronco', name: 'Ford Bronco Sport', kind: 'Compact premium SUV', rate: 179, available: 1, specs: ['5 seats', '4x4', 'Automatic'] },
+  { id: 'explorer', name: 'Ford Explorer', kind: 'Midsize premium SUV', rate: 229, specs: ['Up to 7 seats', 'Large cargo', 'Automatic'] },
+  { id: 'bronco', name: 'Ford Bronco Sport', kind: 'Compact premium crossover', rate: 179, specs: ['5 seats', '4x4', 'Automatic'] },
+];
+
+// The actual cars on the lot, in the order they show on the site.
+export const FLEET = [
+  { vehicle: 'explorer', color: 'Blue', photo: '/cars/explorer-blue.jpg' },
+  { vehicle: 'explorer', color: 'Black', photo: '/cars/explorer-black.jpg' },
+  { vehicle: 'bronco', color: 'Black', photo: '/cars/bronco-sport-black.jpg' },
 ];

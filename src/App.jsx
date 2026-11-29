@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BOOKING_URL, PHONE, PHONE_HREF, EMAIL, VEHICLES } from './config';
+import { BOOKING_URL, PHONE, PHONE_HREF, EMAIL, VEHICLES, FLEET } from './config';
 
 const lowest = Math.min(...VEHICLES.map((v) => v.rate));
 
@@ -9,31 +9,6 @@ function Logo({ size = 'sm' }) {
       <span className="logo-top">EZ FLYER</span>
       <span className="logo-bottom">Car Rentals</span>
     </span>
-  );
-}
-
-function Suv() {
-  return (
-    <svg viewBox="0 0 240 92" className="art" aria-hidden="true">
-      <path d="M18 64 V50 Q19 43 28 41 L62 37 L86 22 Q90 19 97 19 H177 Q184 19 188 23 L204 38 L217 41 Q224 43 224 51 V64 H196 M166 64 H76 M46 64 H18"
-        fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M70 37 L90 25 H129 V37 Z M136 25 H173 L190 37 H136 Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-      <circle cx="61" cy="64" r="13" fill="none" stroke="currentColor" strokeWidth="2" />
-      <circle cx="61" cy="64" r="5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-      <circle cx="181" cy="64" r="13" fill="none" stroke="currentColor" strokeWidth="2" />
-      <circle cx="181" cy="64" r="5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-    </svg>
-  );
-}
-
-function Jet() {
-  return (
-    <svg viewBox="0 0 240 92" className="art" aria-hidden="true">
-      <path d="M30 56 L176 50 Q200 49 214 42 L222 30 L230 30 L226 47 Q222 56 200 58 L120 61 L96 74 H84 L96 61 L40 63 Q28 62 30 56 Z"
-        fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M118 54 L140 40 H150 L138 53" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-      <path d="M48 55 h6 M62 54.5 h6 M76 54 h6" stroke="currentColor" strokeWidth="1.6" />
-    </svg>
   );
 }
 
@@ -85,8 +60,8 @@ function ReserveCard() {
 }
 
 const steps = [
-  { t: 'Book & verify', d: 'Reserve online or by phone. Upload your license and proof of insurance, and e-sign your agreement.' },
-  { t: 'Land at KCQF', d: 'Share your arrival time and tail number. Your SUV is cleaned, fueled, and staged at Flightline First.' },
+  { t: 'Book & verify', d: 'Reserve online, upload your license and proof of insurance, and e-sign your agreement.' },
+  { t: 'Land at KCQF', d: 'Share your arrival time and tail number. Your SUV will be waiting at Flightline First.' },
   { t: 'Drive away', d: 'Grab your keys at the Flightline First desk, or use your code at the keybox after hours.' },
   { t: 'Return anytime', d: 'Park in the EZ Flyer spaces, snap a few photos, and drop the key. That’s it.' },
 ];
@@ -109,7 +84,6 @@ export default function App() {
             <a href="#fleet">Fleet</a>
             <a href="#how">How it works</a>
             <a href="#rates">Rates</a>
-            <a href="#corporate">Crew &amp; Corporate</a>
             <a href="#faq">FAQ</a>
           </nav>
           <div className="nav-right">
@@ -128,7 +102,7 @@ export default function App() {
             <div>
               <p className="eyebrow">H.L. &ldquo;Sonny&rdquo; Callahan Airport &middot; KCQF &middot; Fairhope, AL</p>
               <h1>Your car is waiting <span>when you land.</span></h1>
-              <p className="lede">Premium SUVs staged on-site at Flightline First. Book online, sign digitally, and drive away minutes after shutdown. No counter, no shuttle, no wait.</p>
+              <p className="lede">Premium crossover and SUVs staged on-site at Flightline First Fairhope (KCQF). Reserve online, sign digitally, and drive away minutes after shutdown, day or night.</p>
               <div className="cta-row">
                 <a className="btn btn-gold" href={BOOKING_URL}>Reserve a vehicle</a>
                 <a className="btn btn-ghost" href={PHONE_HREF}>Call {PHONE}</a>
@@ -175,42 +149,25 @@ export default function App() {
             <h2>Premium SUVs, ready for the Gulf Coast.</h2>
             <p className="sub">Room for crews, clients, golf bags, and beach gear.</p>
             <div className="fleet-grid">
-              {VEHICLES.map((v) => (
-                <article className="vcard" key={v.id}>
-                  <div className="vcard-art">
-                    <span className="tag">{v.available} available</span>
-                    <Suv />
-                  </div>
-                  <div className="vcard-body">
-                    <h3>{v.name}</h3>
-                    <p className="vkind">{v.kind}</p>
-                    <ul className="specs">{v.specs.map((s) => <li key={s}>{s}</li>)}</ul>
-                    <div className="vprice">
-                      <span><strong>${v.rate}</strong> / day</span>
-                      <a href={BOOKING_URL}>Reserve</a>
+              {FLEET.map((car) => {
+                const v = VEHICLES.find((x) => x.id === car.vehicle);
+                return (
+                  <article className="vcard" key={car.photo}>
+                    <div className="vcard-art">
+                      <img src={car.photo} alt={`${car.color} ${v.name}`} loading="lazy" width="640" height="480" />
                     </div>
-                  </div>
-                </article>
-              ))}
-              <article className="vcard" id="corporate">
-                <div className="vcard-art">
-                  <span className="tag">For operators</span>
-                  <Jet />
-                </div>
-                <div className="vcard-body">
-                  <h3>Crew &amp; Corporate</h3>
-                  <p className="vkind">Accounts for flight departments</p>
-                  <ul className="perks">
-                    <li>Card on file, one-tap rebooking</li>
-                    <li>Consolidated invoices for expense reports</li>
-                    <li>Priority holds around your schedule</li>
-                  </ul>
-                  <div className="vprice">
-                    <span className="vprice-label">Set up an account</span>
-                    <a href={`mailto:${EMAIL}?subject=Crew%20%26%20Corporate%20account`}>Contact us</a>
-                  </div>
-                </div>
-              </article>
+                    <div className="vcard-body">
+                      <h3>{v.name}</h3>
+                      <p className="vkind">{v.kind} &middot; {car.color}</p>
+                      <ul className="specs">{v.specs.map((s) => <li key={s}>{s}</li>)}</ul>
+                      <div className="vprice">
+                        <span><strong>${v.rate}</strong> / day</span>
+                        <a href={BOOKING_URL}>Reserve</a>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
