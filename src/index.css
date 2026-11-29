@@ -215,3 +215,6 @@ section h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); font-weight: 600; line-hei
 .reserve-error { color: #f3a6a6; font-size: .8rem; margin: -4px 0 12px; }
 .reserve-sent { font-size: .8rem; color: #cfd6e4; margin-top: 14px; line-height: 1.55; text-align: center; }
 .reserve-sent a { color: var(--gold-light); }
+.reserve-failed { margin: 14px 0 0; text-align: center; line-height: 1.55; }
+.reserve-failed a { color: #f3a6a6; }
+.reserve .btn:disabled { opacity: .7; cursor: wait; }

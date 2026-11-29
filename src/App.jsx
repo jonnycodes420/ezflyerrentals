@@ -34,33 +34,47 @@ function fmt(dt) {
 }
 
 function ReserveCard({ vehicle, setVehicle }) {
-  const [sent, setSent] = useState(false);
+  // idle | sending | sent | failed
+  const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    const f = Object.fromEntries(new FormData(e.currentTarget).entries());
+    const form = e.currentTarget;
+    const f = Object.fromEntries(new FormData(form).entries());
     if (f.pick_up && f.return && new Date(f.return) <= new Date(f.pick_up)) {
       setError('Return needs to be after pickup.');
       return;
     }
     setError('');
+    setStatus('sending');
     const v = VEHICLES.find((x) => x.id === f.vehicle);
-    const lines = [
-      'New booking request from ezflyer.us',
-      '',
-      `Name: ${f.name}`,
-      `Email: ${f.email}`,
-      `Phone: ${f.phone}`,
-      '',
-      `Vehicle: ${v.name} ($${v.rate}/day)`,
-      `Pickup: ${fmt(f.pick_up)}`,
-      `Return: ${fmt(f.return)}`,
-      f.tail_number && `Tail number: ${f.tail_number}`,
-      f.arriving_from && `Arriving from: ${f.arriving_from}`,
-    ].filter((l) => typeof l === 'string');
-    const subject = `Booking request: ${v.name}, ${fmt(f.pick_up).split(',').slice(0, 2).join(',')}`;
-    window.location.href = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-    setSent(true);
+    const payload = {
+      _subject: `Booking request: ${v.name}, ${fmt(f.pick_up).split(',').slice(0, 2).join(',')}`,
+      _template: 'table',
+      _captcha: 'false',
+      Name: f.name,
+      email: f.email,
+      Phone: f.phone,
+      Vehicle: `${v.name} ($${v.rate}/day)`,
+      Pickup: fmt(f.pick_up),
+      Return: fmt(f.return),
+      'Tail number': f.tail_number || '-',
+      'Arriving from': f.arriving_from || '-',
+    };
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${BOOKING_EMAIL}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || `HTTP ${res.status}`);
+      setStatus('sent');
+      form.reset();
+    } catch (err) {
+      console.error('Booking request failed:', err);
+      setStatus('failed');
+    }
   };
   return (
     <form id="reserve" className="reserve" onSubmit={submit} aria-labelledby="reserve-title">
@@ -85,10 +99,16 @@ function ReserveCard({ vehicle, setVehicle }) {
         <label>Arriving from<input name="arriving_from" placeholder="KATL (optional)" autoComplete="off" /></label>
       </div>
       {error && <p className="reserve-error" role="alert">{error}</p>}
-      <button className="btn btn-gold btn-block" type="submit">Request booking</button>
-      {sent ? (
-        <p className="reserve-sent" role="status">Your email app should open with the request ready. Hit send and we&rsquo;ll confirm shortly. Nothing opened? Call <a href={PHONE_HREF}>{PHONE}</a> or email <a href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a>.</p>
-      ) : (
+      <button className="btn btn-gold btn-block" type="submit" disabled={status === 'sending'}>
+        {status === 'sending' ? 'Sending…' : 'Request booking'}
+      </button>
+      {status === 'sent' && (
+        <p className="reserve-sent" role="status">Request sent. We&rsquo;ll reach out shortly to confirm your booking.</p>
+      )}
+      {status === 'failed' && (
+        <p className="reserve-error reserve-failed" role="alert">That didn&rsquo;t go through. Please call <a href={PHONE_HREF}>{PHONE}</a> or email <a href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a> and we&rsquo;ll get you booked.</p>
+      )}
+      {(status === 'idle' || status === 'sending') && (
         <p className="reserve-foot">From <strong>${lowest}/day</strong>, fees included &middot; 100 miles/day included</p>
       )}
     </form>
