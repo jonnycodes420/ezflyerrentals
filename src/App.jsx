@@ -3,11 +3,14 @@ import { BOOKING_URL, BOOKING_EMAIL, PHONE, PHONE_HREF, EMAIL, VEHICLES, FLEET }
 
 const lowest = Math.min(...VEHICLES.map((v) => v.rate));
 
-function Logo({ size = 'sm' }) {
+function Logo() {
   return (
-    <span className={`logo logo-${size}`}>
-      <span className="logo-top">EZ FLYER</span>
-      <span className="logo-bottom">Car Rentals</span>
+    <span className="logo logo-sm">
+      <img className="logo-mark" src="/logo-mark.webp" alt="" width="240" height="154" />
+      <span className="logo-text">
+        <span className="logo-top">EZ FLYER</span>
+        <span className="logo-bottom">Car Rentals</span>
+      </span>
     </span>
   );
 }
@@ -265,7 +268,7 @@ export default function App() {
 
         <section className="final">
           <div className="wrap final-inner">
-            <Logo size="lg" />
+            <img className="logo-full" src="/logo-full.webp" alt="EZ Flyer Car Rentals, Private Aviation Services" width="680" height="631" loading="lazy" />
             <h2>Flying into Fairhope?</h2>
             <p>Reserve now and your car will be waiting at Flightline First.</p>
             <div className="cta-row center">
@@ -284,7 +287,7 @@ export default function App() {
           </div>
           <div>
             <h4>Pickup</h4>
-            <p>Flightline First<br />Fairhope, AL</p>
+            <p>Flightline First<br />16797 Edward Laird Wy<br />Fairhope, AL 36532</p>
           </div>
           <div>
             <h4>Contact</h4>

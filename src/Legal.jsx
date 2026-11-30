@@ -13,8 +13,11 @@ function LegalPage({ title, updated, children }) {
       <header className="nav">
         <div className="wrap nav-inner">
           <a href="/" className="logo logo-sm" aria-label="EZ Flyer Car Rentals home">
-            <span className="logo-top">EZ FLYER</span>
-            <span className="logo-bottom">Car Rentals</span>
+            <img className="logo-mark" src="/logo-mark.webp" alt="" width="240" height="154" />
+            <span className="logo-text">
+              <span className="logo-top">EZ FLYER</span>
+              <span className="logo-bottom">Car Rentals</span>
+            </span>
           </a>
           <div className="nav-right">
             <a className="nav-phone" href={PHONE_HREF}>{PHONE}</a>
