@@ -1,7 +1,4 @@
-import { useState } from 'react';
-import { BOOKING_URL, BOOKING_EMAIL, PHONE, PHONE_HREF, EMAIL, VEHICLES, FLEET } from './config';
-
-const lowest = Math.min(...VEHICLES.map((v) => v.rate));
+import { BOOKING_URL, PHONE, PHONE_HREF, EMAIL, VEHICLES, FLEET } from './config';
 
 function Logo() {
   return (
@@ -29,92 +26,23 @@ function Icon({ name }) {
   );
 }
 
-function fmt(dt) {
-  if (!dt) return '';
-  const d = new Date(dt);
-  if (Number.isNaN(d.getTime())) return dt;
-  return d.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
-}
-
-function ReserveCard({ vehicle, setVehicle }) {
-  // idle | sending | sent | failed
-  const [status, setStatus] = useState('idle');
-  const [error, setError] = useState('');
-  const submit = async (e) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const f = Object.fromEntries(new FormData(form).entries());
-    if (f.pick_up && f.return && new Date(f.return) <= new Date(f.pick_up)) {
-      setError('Return needs to be after pickup.');
-      return;
-    }
-    setError('');
-    setStatus('sending');
-    const v = VEHICLES.find((x) => x.id === f.vehicle);
-    const payload = {
-      _subject: `Booking request: ${v.name}, ${fmt(f.pick_up).split(',').slice(0, 2).join(',')}`,
-      _template: 'table',
-      _captcha: 'false',
-      Name: f.name,
-      email: f.email,
-      Phone: f.phone,
-      Vehicle: `${v.name} ($${v.rate}/day)`,
-      Pickup: fmt(f.pick_up),
-      Return: fmt(f.return),
-      'Tail number': f.tail_number || '-',
-      'Arriving from': f.arriving_from || '-',
-    };
-    try {
-      const res = await fetch(`https://formsubmit.co/ajax/${BOOKING_EMAIL}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || `HTTP ${res.status}`);
-      setStatus('sent');
-      form.reset();
-    } catch (err) {
-      console.error('Booking request failed:', err);
-      setStatus('failed');
-    }
-  };
+function BookCard() {
   return (
-    <form id="reserve" className="reserve" onSubmit={submit} aria-labelledby="reserve-title">
+    <aside className="reserve" aria-labelledby="reserve-title">
       <h2 id="reserve-title">Reserve your vehicle</h2>
-      <p className="reserve-sub">Send a request and we&rsquo;ll confirm by phone or email.</p>
-      <div className="row2">
-        <label>Pickup<input type="datetime-local" name="pick_up" required /></label>
-        <label>Return<input type="datetime-local" name="return" required /></label>
-      </div>
-      <label>Vehicle
-        <select name="vehicle" value={vehicle} onChange={(e) => setVehicle(e.target.value)}>
-          {VEHICLES.map((v) => <option key={v.id} value={v.id}>{v.name} &middot; ${v.rate}/day</option>)}
-        </select>
-      </label>
-      <label>Full name<input name="name" autoComplete="name" required /></label>
-      <div className="row2">
-        <label>Email<input type="email" name="email" autoComplete="email" required /></label>
-        <label>Phone<input type="tel" name="phone" autoComplete="tel" required /></label>
-      </div>
-      <div className="row2">
-        <label>Tail number<input name="tail_number" placeholder="N123EZ (optional)" autoComplete="off" /></label>
-        <label>Arriving from<input name="arriving_from" placeholder="KATL (optional)" autoComplete="off" /></label>
-      </div>
-      {error && <p className="reserve-error" role="alert">{error}</p>}
-      <button className="btn btn-gold btn-block" type="submit" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Sending…' : 'Request booking'}
-      </button>
-      {status === 'sent' && (
-        <p className="reserve-sent" role="status">Request sent. We&rsquo;ll reach out shortly to confirm your booking.</p>
-      )}
-      {status === 'failed' && (
-        <p className="reserve-error reserve-failed" role="alert">That didn&rsquo;t go through. Please call <a href={PHONE_HREF}>{PHONE}</a> or email <a href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a> and we&rsquo;ll get you booked.</p>
-      )}
-      {(status === 'idle' || status === 'sending') && (
-        <p className="reserve-foot">From <strong>${lowest}/day</strong>, fees included &middot; 100 miles/day included</p>
-      )}
-    </form>
+      <p className="reserve-sub">Pick your dates, choose your SUV, and check out securely in a few minutes.</p>
+      <ul className="book-list">
+        {VEHICLES.map((v) => (
+          <li key={v.id}>
+            <span><strong>{v.name}</strong><small>{v.kind}</small></span>
+            <span className="book-rate">${v.rate}<small>/day</small></span>
+          </li>
+        ))}
+      </ul>
+      <a className="btn btn-gold btn-block" href={BOOKING_URL}>Book now</a>
+      <p className="reserve-foot">Fees included, taxes extra &middot; 100 miles/day included</p>
+      <p className="book-call">Rather talk to someone? Call <a href={PHONE_HREF}>{PHONE}</a></p>
+    </aside>
   );
 }
 
@@ -133,7 +61,6 @@ const faqs = [
 ];
 
 export default function App() {
-  const [vehicle, setVehicle] = useState(VEHICLES[0].id);
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
@@ -173,7 +100,7 @@ export default function App() {
                 <div><dt>Paperless</dt><dd>Verify and e-sign before you take off.</dd></div>
               </dl>
             </div>
-            <ReserveCard vehicle={vehicle} setVehicle={setVehicle} />
+            <BookCard />
           </div>
         </section>
 
@@ -222,7 +149,7 @@ export default function App() {
                       <ul className="specs">{v.specs.map((s) => <li key={s}>{s}</li>)}</ul>
                       <div className="vprice">
                         <span><strong>${v.rate}</strong> / day</span>
-                        <a href={BOOKING_URL} onClick={() => setVehicle(v.id)}>Reserve</a>
+                        <a href={BOOKING_URL}>Reserve</a>
                       </div>
                     </div>
                   </article>

@@ -224,3 +224,14 @@ section h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); font-weight: 600; line-hei
 .logo-text { display: flex; flex-direction: column; line-height: 1; }
 .logo-mark { height: 36px; width: auto; display: block; }
 .logo-full { width: min(300px, 70vw); height: auto; display: block; }
+
+/* book card */
+.book-list { list-style: none; margin: 4px 0 22px; border-top: 1px solid var(--line-soft); }
+.book-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line-soft); }
+.book-list strong { display: block; font-weight: 600; font-size: .95rem; }
+.book-list small { display: block; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-dark); margin-top: 3px; }
+.book-rate { font-size: 1.5rem; font-weight: 600; white-space: nowrap; }
+.book-rate small { display: inline; font-size: .8rem; letter-spacing: 0; text-transform: none; color: var(--muted); margin-left: 2px; }
+.book-call { text-align: center; font-size: .78rem; color: var(--muted); margin-top: 6px; }
+.book-call a { color: var(--gold-light); }
+.btn-block { display: block; text-align: center; }
