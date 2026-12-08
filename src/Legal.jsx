@@ -37,7 +37,7 @@ function LegalPage({ title, updated, children }) {
         <div className="wrap foot-bottom">
           <span>&copy; {new Date().getFullYear()} EZ Flyer Car Rentals, LLC</span>
           <span>
-            <a href="/privacy/">Privacy Policy</a> &middot; <a href="/sms-terms/">SMS Terms</a> &middot; <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <a href="/terms/">Terms and Conditions</a> &middot; <a href="/privacy/">Privacy Policy</a> &middot; <a href="/sms-terms/">SMS Terms</a> &middot; <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           </span>
         </div>
       </footer>
