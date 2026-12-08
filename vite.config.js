@@ -11,6 +11,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         sms: resolve(__dirname, 'sms-terms/index.html'),
         privacy: resolve(__dirname, 'privacy/index.html'),
+        smsOptIn: resolve(__dirname, 'sms-opt-in/index.html'),
       },
     },
   },
