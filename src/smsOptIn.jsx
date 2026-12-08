@@ -5,7 +5,7 @@ mount({
   title: 'Text message updates for your reservation',
   children: (
     <>
-      <p>When you book a rental at book.ezflyer.us, you can choose to receive text updates about your reservation, such as booking confirmations, vehicle pickup instructions and access codes, return reminders, late-return notices and receipts. Texts are optional; you can book without them and receive email instead.</p>
+      <p>When you reserve a car with EZ Flyer Car Rentals, through our website, FlightBridge or our staff, we email you a private link to complete your reservation. The first screen asks for your mobile phone number and gives you the option to receive text updates about your reservation, such as booking confirmations, vehicle pickup instructions and access codes, return reminders, late-return notices and receipts. Texts are optional; you can complete your reservation without them and receive email instead. You can turn texts on or off later from your reservation page, or reply STOP.</p>
 
       <h2>How you opt in</h2>
       <div className="optin-mock" aria-label="Example of the booking form's text message opt-in">

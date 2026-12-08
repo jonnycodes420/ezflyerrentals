@@ -13,7 +13,7 @@ mount({
       <p>These Terms and Conditions (&ldquo;Terms&rdquo;) apply to your use of <a href="https://ezflyer.us">ezflyer.us</a> and <Book /> (the &ldquo;Sites&rdquo;) and to reservations made with EZ Flyer Car Rentals, LLC (&ldquo;EZ Flyer,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;), which rents vehicles at H.L. &ldquo;Sonny&rdquo; Callahan Airport (KCQF) in Fairhope, Alabama. By using the Sites or making a reservation, you agree to these Terms.</p>
 
       <h2>1. Our service</h2>
-      <p>We rent vehicles to customers arriving at or departing from Fairhope&rsquo;s airport. Reservations are made online at <Book />, through partners such as FlightBridge, or with our staff. Vehicles are picked up and returned at the Flightline First building, at the front desk during business hours or through our key lockbox after hours.</p>
+      <p>We rent vehicles to customers arriving at or departing from Fairhope&rsquo;s airport. Reservations are made through our website, through partners such as FlightBridge, or with our staff, and are completed online using a private link we email to you. Vehicles are picked up and returned at the Flightline First building, at the front desk during business hours or through our key lockbox after hours.</p>
 
       <h2>2. Eligibility</h2>
       <p>To rent from us, each driver must be at least 21 years old, hold a valid driver&rsquo;s license, and have insurance that meets our requirements or purchase qualifying coverage. We may verify your identity, license and insurance, including by asking you to photograph your license and take a selfie, before confirming a reservation. We may decline or cancel a reservation if a driver does not meet these requirements.</p>
