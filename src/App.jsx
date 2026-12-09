@@ -28,9 +28,10 @@ function Icon({ name }) {
 
 function BookCard() {
   return (
-    <aside className="reserve" aria-labelledby="reserve-title">
+    <aside id="reserve" className="reserve" aria-labelledby="reserve-title">
       <h2 id="reserve-title">Reserve your vehicle</h2>
-      <p className="reserve-sub">Pick your dates, choose your SUV, and check out securely in a few minutes.</p>
+      <p className="coming-soon">Online reservations coming mid&#8209;December!</p>
+      <p className="reserve-sub">To reserve before then, call or email us and we&rsquo;ll get you set up.</p>
       <ul className="book-list">
         {VEHICLES.map((v) => (
           <li key={v.id}>
@@ -39,9 +40,9 @@ function BookCard() {
           </li>
         ))}
       </ul>
-      <a className="btn btn-gold btn-block" href={BOOKING_URL}>Book now</a>
+      <a className="btn btn-gold btn-block" href={PHONE_HREF}>Call {PHONE}</a>
+      <p className="book-call">or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
       <p className="reserve-foot">Fees included, taxes extra &middot; 100 miles/day included</p>
-      <p className="book-call">Rather talk to someone? Call <a href={PHONE_HREF}>{PHONE}</a></p>
     </aside>
   );
 }

@@ -243,3 +243,7 @@ section h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); font-weight: 600; line-hei
 .optin-check { display: flex; gap: 12px; align-items: flex-start; font-size: .88rem; line-height: 1.55; color: #3a4358; cursor: pointer; }
 .optin-check input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--navy-700); }
 .legal-body .optin-links { display: flex; gap: 20px; margin: 16px 0 0 30px; font-size: .85rem; }
+
+.coming-soon { font-size: 1.25rem; font-weight: 600; line-height: 1.3; color: var(--gold-light); margin: 10px 0 6px; }
+#reserve { scroll-margin-top: 88px; }
+.book-call { margin-top: 10px; }

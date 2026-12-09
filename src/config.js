@@ -1,7 +1,10 @@
 // Edit these when you have the real details.
 
 // HQ Rentals public booking page. Every Reserve button on the site goes here.
-export const BOOKING_URL = 'https://ez-flyer-car-rentals.hqrentals.app/public/car-rental/reservations/step1?new=1&brand=sj1yp9p4-aomj-wkmt-njlh-v8olsu7e9ix6';
+// Online booking is paused until the new reservation system launches (mid-December).
+// Every Reserve button scrolls to the coming-soon panel on the homepage.
+// HQ link, no longer used: https://ez-flyer-car-rentals.hqrentals.app/public/car-rental/reservations/step1?new=1&brand=sj1yp9p4-aomj-wkmt-njlh-v8olsu7e9ix6
+export const BOOKING_URL = '/#reserve';
 
 export const PHONE = '478-973-0182';
 export const PHONE_HREF = 'tel:+14789730182';
